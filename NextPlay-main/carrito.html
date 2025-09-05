@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito - LevelUp Gamer</title>
+  <link rel="stylesheet" href="css/carrito.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <h1 class="logo">Level-Up Gamer</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html" class="activo">Carrito</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>🛒 Mi Carrito</h2>
+
+    <!-- Tabla -->
+    <div class="table-responsive">
+      <table id="tabla-carrito">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FIFA 25</td>
+            <td>$59.990</td>
+            <td><input type="number" value="1" min="1"></td>
+            <td>$59.990</td>
+            <td><button class="eliminar">Eliminar</button></td>
+          </tr>
+          <tr>
+            <td>Call of Duty: Modern Warfare III</td>
+            <td>$69.990</td>
+            <td><input type="number" value="1" min="1"></td>
+            <td>$69.990</td>
+            <td><button class="eliminar">Eliminar</button></td>
+          </tr>
+          <tr>
+            <td>Grand Theft Auto V</td>
+            <td>$39.990</td>
+            <td><input type="number" value="1" min="1"></td>
+            <td>$39.990</td>
+            <td><button class="eliminar">Eliminar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="resumen-contenedor">
+      <!-- Juegos eliminados -->
+      <div class="card">
+        <h3>Juegos eliminados</h3>
+        <p class="sub-text">Aquí aparecerán los juegos que elimines, con la opción de volver a agregarlos.</p>
+        <div id="lista-eliminados"></div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="card">
+        <h3>Resumen de compra</h3>
+        <p>Total: <span id="total-general">$0</span></p>
+        <button class="comprar">Finalizar Compra</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Level-Up Gamer | Proyecto académico Duoc UC</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const table = document.querySelector("#tabla-carrito tbody");
+      const totalSpan = document.querySelector("#total-general");
+      const listaEliminados = document.querySelector("#lista-eliminados");
+
+      // Formato CLP
+      function formatoCLP(numero) {
+        return numero.toLocaleString("es-CL", { style: "currency", currency: "CLP" });
+      }
+
+      // Calcular totales
+      function calcularTotal() {
+        let total = 0;
+        table.querySelectorAll("tr").forEach(row => {
+          const precio = parseInt(row.cells[1].innerText.replace(/\D/g, ""));
+          const cantidad = parseInt(row.querySelector("input").value);
+          const subtotal = precio * cantidad;
+          row.cells[1].innerText = formatoCLP(precio);
+          row.cells[3].innerText = formatoCLP(subtotal);
+          total += subtotal;
+        });
+        totalSpan.innerText = formatoCLP(total);
+      }
+
+      // Cambiar cantidad
+      table.addEventListener("input", e => {
+        if (e.target.type === "number") calcularTotal();
+      });
+
+      // Eliminar juego
+      table.addEventListener("click", e => {
+        if (e.target.classList.contains("eliminar")) {
+          const row = e.target.closest("tr");
+          const nombre = row.cells[0].innerText;
+          const precio = parseInt(row.cells[1].innerText.replace(/\D/g, ""));
+
+          row.remove();
+          calcularTotal();
+
+          const div = document.createElement("div");
+          div.classList.add("eliminado");
+          div.innerHTML = `
+            <p>${nombre} (${formatoCLP(precio)})</p>
+            <button class="btn-agregar">Agregar nuevamente ${nombre}</button>
+          `;
+          listaEliminados.appendChild(div);
+
+          div.querySelector("button").addEventListener("click", () => {
+            const nuevaFila = document.createElement("tr");
+            nuevaFila.innerHTML = `
+              <td>${nombre}</td>
+              <td>${formatoCLP(precio)}</td>
+              <td><input type="number" value="1" min="1"></td>
+              <td>${formatoCLP(precio)}</td>
+              <td><button class="eliminar">Eliminar</button></td>
+            `;
+            table.appendChild(nuevaFila);
+            div.remove();
+            calcularTotal();
+          });
+        }
+      });
+
+      calcularTotal();
+    });
+  </script>
+
+</body>
+</html>
+

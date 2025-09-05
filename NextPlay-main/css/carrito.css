@@ -1,0 +1,154 @@
+body {
+  background: #222;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #111;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  color: #1E90FF;
+  margin: 0;
+}
+
+nav a {
+  color: #ccc;
+  margin-left: 15px;
+  text-decoration: none;
+}
+nav a.activo {
+  color: #39FF14;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #1E90FF;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Tabla */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto 20px auto;
+  background: #111;
+}
+
+th, td {
+  border: 1px solid #444;
+  padding: 10px;
+  text-align: center;
+}
+
+thead {
+  background: #1E90FF;
+  color: #fff;
+}
+
+input[type="number"] {
+  width: 60px;
+  padding: 5px;
+  text-align: center;
+}
+
+/* Botones */
+button {
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.eliminar {
+  background: red;
+  color: white;
+}
+.eliminar:hover {
+  background: darkred;
+}
+
+.comprar {
+  background: #39FF14;
+  color: #000;
+  font-weight: bold;
+}
+.comprar:hover {
+  background: #1E90FF;
+  color: #fff;
+}
+
+/* Resumen y eliminados */
+.resumen-contenedor {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px auto;
+  max-width: 900px;
+  gap: 20px;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #1E90FF;
+  border-radius: 8px;
+  padding: 15px;
+  flex: 1;
+  box-shadow: 0 0 10px rgba(30,144,255,0.3);
+}
+
+.card h3 {
+  font-family: 'Orbitron', sans-serif;
+  margin-top: 0;
+  border-bottom: 1px solid #1E90FF;
+  padding-bottom: 5px;
+}
+
+#lista-eliminados {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cuadro de juego eliminado */
+.eliminado {
+  background: #222;
+  border: 1px solid #1E90FF;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.eliminado p {
+  margin: 0 0 8px 0;
+}
+
+.btn-agregar {
+  background: #39FF14;
+  color: #000;
+  padding: 5px 10px;
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn-agregar:hover {
+  background: #1E90FF;
+  color: #fff;
+}
+
+footer {
+  background: #111;
+  text-align: center;
+  padding: 10px;
+  margin-top: 30px;
+  color: #888;
+}
+
